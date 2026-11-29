@@ -235,7 +235,7 @@ const PROJECTS: Project[] = [
     github: "https://github.com/Moch-Iqbaal/kartika-sentinel",
     demo: "https://kartika-sentinel.vercel.app",
     highlight: false,
-    image: "/images/projects/kartika-sentinel-login.jpg",
+    image: "/images/projects/kartika-sentinel-login-cover.svg",
     alt: "Antarmuka Kartika Sentinel untuk triase indikasi hoaks dan peringatan siber",
     useAvif: false,
     imageFormat: "jpeg",
