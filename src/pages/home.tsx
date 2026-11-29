@@ -213,16 +213,16 @@ const PROJECTS = [
     alt: "Aplikasi OCR Sederhana setelah mengekstrak teks dari gambar",
   },
   {
-    title: "H-INT Community Website",
+    title: "Kartika Sentinel",
     description:
-      "Website komunitas dengan fitur publikasi konten dan manajemen anggota.",
-    tech: ["React", "TypeScript", "Tailwind CSS"],
-    type: "Frontend",
-    github: "https://github.com/Moch-Iqbaal/h.int",
-    demo: "https://h-int.vercel.app/",
+      "Purwarupa meja peringatan dini untuk membantu analis siber menilai indikasi hoaks, menandai narasi terkait TNI, dan memprioritaskan peringatan untuk ditinjau manusia.",
+    tech: ["Next.js", "TypeScript", "IndoBERT", "SQLite", "Supabase"],
+    type: "Cybersecurity",
+    github: "https://github.com/Moch-Iqbaal/kartika-sentinel",
+    demo: "https://kartika-sentinel.vercel.app",
     highlight: false,
-    image: "/images/projects/h-int.webp",
-    alt: "Beranda website komunitas H-INT",
+    image: "/images/projects/kartika-sentinel.webp",
+    alt: "Antarmuka Kartika Sentinel untuk triase indikasi hoaks dan peringatan siber",
   },
   {
     title: "Hydration Tracker",
@@ -292,6 +292,7 @@ const TYPE_BADGE: Record<string, string> = {
   Fullstack: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
   Frontend: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
   Backend: "bg-orange-500/10 text-orange-400 border-orange-500/20",
+  Cybersecurity: "bg-amber-500/10 text-amber-400 border-amber-500/20",
 };
 
 // ==========================================
