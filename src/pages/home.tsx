@@ -151,7 +151,20 @@ function Reveal({ children, id, className = "", delay = 0, as = "div", variant =
   );
 }
 
-const PROJECTS = [
+type Project = {
+  title: string;
+  description: string;
+  tech: string[];
+  type: string;
+  github: string;
+  demo: string | null;
+  highlight: boolean;
+  image: string;
+  alt: string;
+  useAvif?: boolean;
+};
+
+const PROJECTS: Project[] = [
   {
     title: "Private Blockchain Certificate Verification",
     description:
@@ -223,6 +236,7 @@ const PROJECTS = [
     highlight: false,
     image: "/images/projects/kartika-sentinel.webp",
     alt: "Antarmuka Kartika Sentinel untuk triase indikasi hoaks dan peringatan siber",
+    useAvif: false,
   },
   {
     title: "Hydration Tracker",
@@ -305,12 +319,14 @@ function ProjectCover({
   href,
   label,
   ariaLabel,
+  useAvif = true,
 }: {
   src: string;
   alt: string;
   href: string;
   label: string;
   ariaLabel: string;
+  useAvif?: boolean;
 }) {
   const base = src.replace(/\.webp$/, "");
   const sizes = "(max-width: 767px) calc(100vw - 3rem), 380px";
@@ -323,11 +339,13 @@ function ProjectCover({
       className="group/cover relative block overflow-hidden rounded-t-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80"
     >
       <picture className="block">
-        <source
-          type="image/avif"
-          srcSet={`${base}-640.avif 640w, ${base}-960.avif 960w`}
-          sizes={sizes}
-        />
+        {useAvif && (
+          <source
+            type="image/avif"
+            srcSet={`${base}-640.avif 640w, ${base}-960.avif 960w`}
+            sizes={sizes}
+          />
+        )}
         <source
           type="image/webp"
           srcSet={`${base}-640.webp 640w, ${base}-960.webp 960w`}
@@ -529,6 +547,7 @@ export default function Home() {
                       ? `Buka demo ${project.title}`
                       : `Buka GitHub ${project.title}`
                   }
+                  useAvif={project.useAvif}
                 />
                 {project.highlight && (
                   <span className="pointer-events-none absolute top-3 right-3 z-10 font-mono text-[10px] uppercase tracking-widest text-violet-200 border border-violet-400/40 bg-black/55 backdrop-blur-sm px-2 py-0.5 rounded-full">
