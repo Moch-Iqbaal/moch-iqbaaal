@@ -162,6 +162,7 @@ type Project = {
   image: string;
   alt: string;
   useAvif?: boolean;
+  imageFormat?: "webp" | "jpeg";
 };
 
 const PROJECTS: Project[] = [
@@ -234,9 +235,10 @@ const PROJECTS: Project[] = [
     github: "https://github.com/Moch-Iqbaal/kartika-sentinel",
     demo: "https://kartika-sentinel.vercel.app",
     highlight: false,
-    image: "/images/projects/kartika-sentinel.webp",
+    image: "/images/projects/kartika-sentinel.jpg",
     alt: "Antarmuka Kartika Sentinel untuk triase indikasi hoaks dan peringatan siber",
     useAvif: false,
+    imageFormat: "jpeg",
   },
   {
     title: "Hydration Tracker",
@@ -320,6 +322,7 @@ function ProjectCover({
   label,
   ariaLabel,
   useAvif = true,
+  imageFormat = "webp",
 }: {
   src: string;
   alt: string;
@@ -327,8 +330,9 @@ function ProjectCover({
   label: string;
   ariaLabel: string;
   useAvif?: boolean;
+  imageFormat?: "webp" | "jpeg";
 }) {
-  const base = src.replace(/\.webp$/, "");
+  const base = src.replace(/\.(webp|jpe?g)$/, "");
   const sizes = "(max-width: 767px) calc(100vw - 3rem), 380px";
   return (
     <a
@@ -346,13 +350,15 @@ function ProjectCover({
             sizes={sizes}
           />
         )}
-        <source
-          type="image/webp"
-          srcSet={`${base}-640.webp 640w, ${base}-960.webp 960w`}
-          sizes={sizes}
-        />
+        {imageFormat === "webp" && (
+          <source
+            type="image/webp"
+            srcSet={`${base}-640.webp 640w, ${base}-960.webp 960w`}
+            sizes={sizes}
+          />
+        )}
         <img
-          src={`${base}-960.webp`}
+          src={imageFormat === "webp" ? `${base}-960.webp` : src}
           alt={alt}
           width={1280}
           height={720}
@@ -548,6 +554,7 @@ export default function Home() {
                       : `Buka GitHub ${project.title}`
                   }
                   useAvif={project.useAvif}
+                  imageFormat={project.imageFormat}
                 />
                 {project.highlight && (
                   <span className="pointer-events-none absolute top-3 right-3 z-10 font-mono text-[10px] uppercase tracking-widest text-violet-200 border border-violet-400/40 bg-black/55 backdrop-blur-sm px-2 py-0.5 rounded-full">
